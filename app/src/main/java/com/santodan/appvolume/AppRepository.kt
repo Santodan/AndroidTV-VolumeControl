@@ -29,11 +29,11 @@ object AppRepository {
                 emptyList()
             }
 
+            // The query already honors per-user component state, including enabled icon aliases.
             for (activity in activities) {
                 val activityInfo = activity.activityInfo ?: continue
                 val packageName = activityInfo.packageName ?: continue
                 if (packageName == context.packageName) continue
-                if (!activityInfo.enabled) continue
                 if (!seenPackages.add(packageName)) continue
 
                 val appInfo = try {
